@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>옥션·지마켓 매출·마진 산정 방식 전환</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    color:#1d1d1f; background:#ececed; padding:28px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .page {
+    max-width:840px; margin:0 auto; background:#fff; padding:42px 48px 36px;
+    box-shadow:0 4px 24px rgba(0,0,0,.10); border-radius:10px;
+  }
+  header { border-bottom:3px solid #b10202; padding-bottom:16px; margin-bottom:22px; }
+  .eyebrow { font-size:12px; font-weight:700; letter-spacing:.12em; color:#b10202; text-transform:uppercase; }
+  h1 { font-size:25px; font-weight:800; margin-top:6px; letter-spacing:-.01em; }
+  .sub { font-size:14px; color:#6b6b70; margin-top:6px; }
+  .date { float:right; font-size:12px; color:#9a9a9f; margin-top:4px; }
+
+  .lead {
+    background:#fdf2f2; border:1px solid #f3cccc; border-left:5px solid #b10202;
+    border-radius:8px; padding:16px 20px; margin-bottom:24px; font-size:15px;
+  }
+  .lead b { color:#b10202; }
+
+  h2 { font-size:15px; font-weight:800; margin:24px 0 10px; padding-left:11px; border-left:4px solid #b10202; }
+
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin-bottom:4px; }
+  th, td { border:1px solid #e2e2e4; padding:9px 12px; text-align:left; vertical-align:top; }
+  thead th { background:#b10202; color:#fff; font-weight:700; }
+  tbody th { background:#f7f7f8; font-weight:700; width:88px; }
+  td.now { background:#fcfaf5; }
+  td.now b, .lead b, .new b { color:#b10202; }
+  .muted { color:#8a8a8f; }
+
+  .cards { display:flex; gap:14px; margin-top:6px; }
+  .card { flex:1; border:1px solid #e2e2e4; border-radius:8px; padding:14px 16px; }
+  .card.good { background:#f3f9f4; border-color:#cfe6d3; }
+  .card.bad  { background:#fdf4f3; border-color:#f1d3cf; }
+  .card .ttl { font-weight:800; font-size:13.5px; margin-bottom:6px; }
+  .card.good .ttl { color:#1e7a36; }
+  .card.bad  .ttl { color:#b10202; }
+  .card p { font-size:12.8px; color:#444; }
+  .big { font-size:18px; font-weight:800; }
+
+  .note { background:#f7f7f8; border-radius:8px; padding:13px 18px; font-size:13px; color:#555; margin-top:6px; }
+
+  .qa { background:#f4f9fc; border:1px solid #cfe4f1; border-left:5px solid #0b6bb3; border-radius:8px; padding:16px 20px; }
+  .qrow { display:flex; gap:10px; margin-bottom:9px; font-size:13.3px; }
+  .qrow .num { color:#0b6bb3; font-weight:800; font-size:15px; flex-shrink:0; }
+  .qrow b, .qa > p b, .oneline b { color:#0b6bb3; }
+  .qa td.now b { color:#b10202; }
+  .oneline { margin-top:12px; padding-top:10px; border-top:1px dashed #cfe4f1; font-size:13.3px; }
+  .analogy {
+    margin-top:24px; padding:16px 20px; background:#1d1d1f; color:#fff; border-radius:8px;
+    font-size:14.5px; text-align:center;
+  }
+  .analogy b { color:#ff9a9a; }
+  footer { margin-top:20px; font-size:11px; color:#a8a8ad; text-align:center; }
+  @media print {
+    body { background:#fff; padding:0; }
+    .page { box-shadow:none; border-radius:0; max-width:100%; padding:24px 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="date">2026. 06. 23.</span>
+    <div class="eyebrow">바리바디 · 데이터 산정 방식 변경 보고</div>
+    <h1>옥션·지마켓 매출·마진 — 실제 정산 데이터 기반으로 전환</h1>
+    <div class="sub">기존 채널은 '주문서 기준 예상', 옥션·지마켓은 처음으로 '채널 정산서 기준 실제'로 산정</div>
+  </header>
+
+  <div class="lead">
+    지금까지 다른 채널은 <b>주문서의 할인 전 판매가에 9%를 곱해 '예상' 마진</b>을 냈습니다.
+    옥션·지마켓은 이번에 처음으로 <b>채널이 보내준 실제 정산 내역</b>으로 계산했습니다 —
+    <b>통장에 실제 들어오는 돈 기준</b>이라 마진이 이전보다 더 정확할 것으로 예상됩니다.
+  </div>
+
+  <h2>무엇이 달라졌나</h2>
+  <table>
+    <thead>
+      <tr><th style="width:88px;">구분</th><th>기존 — 주문 기준 (예상)</th><th>이번 — 정산 기준 (실제)</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>매출</th><td>주문 시 판매가</td><td class="now"><b>구매자 실제 결제금액</b></td></tr>
+      <tr><th>수수료</th><td>할인 전 판매가 × 9% <span class="muted">(명목)</span></td><td class="now"><b>채널 실제 서비스이용료</b> (쿠폰·할인 반영)</td></tr>
+      <tr><th>마진</th><td>추정값</td><td class="now"><b>실제 정산금</b> − 원가 − 배송</td></tr>
+      <tr><th>성격</th><td class="muted">예상치</td><td class="now"><b>실제 정산서</b></td></tr>
+      <tr><th>반영 시점</th><td>주문 즉시</td><td class="now"><b>정산 전</b>: 매출만 즉시 <span class="muted">(수수료·마진 잠정)</span><br><b>정산 후</b>: 실제값으로 자동 갱신</td></tr>
+    </tbody>
+  </table>
+
+  <h2>왜 바꿨나</h2>
+  <div class="note">
+    옥션·지마켓은 <b>쿠폰·할인이 많고 복잡</b>해서, 주문 판매가로 추정한 수수료(9%)와 채널이 실제로 떼간 수수료가 크게 달랐습니다.
+    검산 결과 실제 수수료율이 <b>−36% ~ +31%로 천차만별</b>이었고, 9% 가정으로는 마진이 실제와 맞지 않았습니다.
+    그래서 추정 대신 <b>채널 정산서의 실제 숫자</b>를 그대로 사용합니다.
+  </div>
+
+  <h2 style="border-color:#0b6bb3;">❓ 예상 질문 — "할인 전 9%라면서, 왜 실제 수수료는 9%와 다른가?"</h2>
+  <div class="qa">
+    <p style="margin-bottom:10px;"><b>9%는 '시작점(기본 수수료)'일 뿐이고, 두 가지 때문에 실제 금액이 달라집니다.</b></p>
+    <div class="qrow">
+      <span class="num">①</span>
+      <div><b>채널이 쿠폰을 태우면 수수료를 깎아줍니다 (감면).</b>
+      옥션·지마켓이 <b>자기 돈으로</b> 할인쿠폰을 발행하면 그만큼 우리 수수료에서 빼줍니다.
+      쿠폰을 많이 태운 상품은 감면이 기본 수수료보다 커서 <b>수수료가 마이너스</b>(채널이 오히려 지원)까지 갑니다.</div>
+    </div>
+    <div class="qrow">
+      <span class="num">②</span>
+      <div><b>할인을 많이 하면 매출 대비 비율이 커 보입니다 (착시).</b>
+      9%는 <b>'할인 전 가격'</b> 기준인데, 우리 매출은 <b>'할인 후 결제금액'</b>입니다.
+      할인을 많이 하면 매출이 작아져서, 같은 수수료라도 매출 대비 %는 9%보다 커집니다.</div>
+    </div>
+    <table style="margin-top:12px;">
+      <thead><tr><th>상품 (옥션)</th><th>기본 수수료</th><th>− 채널쿠폰 감면</th><th>= 실제 수수료</th><th>매출 대비</th></tr></thead>
+      <tbody>
+        <tr><td>릴렉스틱오리지널</td><td>11,610</td><td>26,675</td><td class="now"><b>−15,065</b></td><td class="now"><b>마이너스</b> <span class="muted">(쿠폰 많이)</span></td></tr>
+        <tr><td>EMS 손목마사지기</td><td>28,270</td><td>6,170</td><td class="now"><b>22,100</b></td><td class="now"><b>31%</b> <span class="muted">(할인 커서 매출↓)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="oneline">한마디로 — <b>9%는 정가 기준 출발점이고, 채널이 태운 쿠폰만큼 깎이고, 할인을 많이 한 상품은 매출이 작아져 비율이 커 보입니다.</b></p>
+  </div>
+  <div class="note" style="margin-top:14px;">
+    → 이런 채널별·제품별 차이는 <b>주문 데이터(할인 전 판매가 × 9% 가정)로는 절대 보이지 않고, 실제 정산 데이터라야 드러납니다.</b>
+    실제 마진을 알아야 어디에 할인·광고를 더/덜 태울지 정확히 판단할 수 있습니다.
+  </div>
+
+  <h2>참고 — 정산 전 / 정산 후 반영 방식</h2>
+  <table>
+    <thead><tr><th style="width:150px;">시점</th><th>매출 (결제금액)</th><th>수수료 · 마진</th></tr></thead>
+    <tbody>
+      <tr><th style="width:150px;">정산 전 <span class="muted" style="font-weight:400;">(주문 직후)</span></th><td class="now"><b>즉시 반영</b> <span class="muted">(누락 없음)</span></td><td>잠정값 <span class="muted">(아직 확정 전)</span></td></tr>
+      <tr><th style="width:150px;">정산 후 <span class="muted" style="font-weight:400;">(며칠 뒤)</span></th><td>그대로 유지</td><td class="now"><b>실제 수수료·정산금으로 자동 갱신</b></td></tr>
+    </tbody>
+  </table>
+  <div class="note" style="margin-top:6px;">
+    매출은 <b>누락 없이 바로</b> 잡히고, 수수료·마진만 정산이 확정되면 <b>실제값으로 자동으로 채워집니다.</b>
+    실시간성은 조금 늦지만 숫자의 정확도가 올라갈 것으로 예상됩니다.
+  </div>
+
+  <div class="analogy">
+    한마디로 — <b>"정가표 보고 예상한 수익"</b> 에서 <b>"채널이 보낸 실제 정산서로 본 수익"</b> 으로 바뀐 것입니다.
+  </div>
+
+  <footer>바리바디 데이터 자동화 시스템 · 옥션/지마켓 정산 기반 산정 (2026.06.23 적용)</footer>
+</div>
+</body>
+</html>
